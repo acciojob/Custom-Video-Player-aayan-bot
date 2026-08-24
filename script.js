@@ -25,10 +25,9 @@ function skip() {
 function handleRangeUpdate() {
   video[this.name] = this.value;
 }
-
 function handleProgress() {
   const percent = (video.currentTime / video.duration) * 100;
-  progressBar.style.flexBasis = `${percent}%`;
+  progressBar.style.width = `${percent}%`;
 }
 
 function scrub(e) {
