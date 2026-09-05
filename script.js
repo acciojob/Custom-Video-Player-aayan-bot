@@ -25,9 +25,10 @@ function skip() {
 function handleRangeUpdate() {
   video[this.name] = this.value;
 }
+
 function handleProgress() {
   const percent = (video.currentTime / video.duration) * 100;
-  progressBar.style.width = `${percent}%`;
+  progressBar.style.flexBasis = `${percent}%`;
 }
 
 function scrub(e) {
@@ -35,22 +36,11 @@ function scrub(e) {
   video.currentTime = scrubTime;
 }
 
-function handleError() {
-  console.error('Video failed to load.');
-  const errorMessage = document.createElement('div');
-  errorMessage.style.color = 'white';
-  errorMessage.style.padding = '10px';
-  errorMessage.style.textAlignment = 'center';
-  errorMessage.textContent = 'Error: Video could not be loaded.';
-  player.appendChild(errorMessage);
-}
-
-/* Event Listeners */
+/* Hook up the event listeners */
 video.addEventListener('click', togglePlay);
 video.addEventListener('play', updateButton);
 video.addEventListener('pause', updateButton);
 video.addEventListener('timeupdate', handleProgress);
-video.addEventListener('error', handleError);
 
 toggle.addEventListener('click', togglePlay);
 
@@ -66,3 +56,8 @@ progress.addEventListener('click', scrub);
 progress.addEventListener('mousemove', (e) => mousedown && scrub(e));
 progress.addEventListener('mousedown', () => mousedown = true);
 progress.addEventListener('mouseup', () => mousedown = false);
+
+/* Error Handling for Video Loading */
+video.addEventListener('error', () => {
+  console.error('Error loading video source.');
+});
